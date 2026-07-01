@@ -2,8 +2,9 @@ import { useState } from "react";
 import LoadingSpinner from "./loadingSpinner";
 import { FcLike, FcLikePlaceholder } from "react-icons/fc";
 import CarouselModal from "./modals/carouselModal";
+import Footer from "./Footer";
 
-const PhotoGrid = ({ photos, isLoading, error, addToGallery, removeFromGallery, isInGallery }) => {
+const PhotoGrid = ({ photos, isLoading, error, addToGallery, removeFromGallery, isInGallery, searchPhotos}) => {
     const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
     const openModal = (index) => setSelectedPhotoIndex(index);
     const closeModal = () => setSelectedPhotoIndex(null);
@@ -17,7 +18,7 @@ const PhotoGrid = ({ photos, isLoading, error, addToGallery, removeFromGallery, 
 
     return (
         <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-10">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 px-[16px] md:px-[60px] lg:px-[100px] py-10">
                 {photos.map((photo, index) => (
                     <div key={photo.id} className="bg-white rounded-xl shadow-md overflow-hidden transition-transform hover:scale-[1.02]">
                         <img src={photo.urls.small} alt={photo.alt_description || "Unsplash photo"}
@@ -41,8 +42,11 @@ const PhotoGrid = ({ photos, isLoading, error, addToGallery, removeFromGallery, 
             {selectedPhotoIndex !== null && (
                 <CarouselModal photos={photos} initialIndex={selectedPhotoIndex} onClose={closeModal} />
             )}
+            <Footer/>
         </>
     )
+    
 }
+
 
 export default PhotoGrid;
